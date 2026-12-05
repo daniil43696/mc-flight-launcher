@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>MC Flight Launcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-midnight">
+<div id="bg"></div>
+
+<div class="titlebar">
+  <div class="brand"><span class="plane">✈</span> MC Flight</div>
+  <div class="win-controls">
+    <button id="w-min">—</button>
+    <button id="w-max">▢</button>
+    <button id="w-close">✕</button>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo">✈ <span>Flight</span></div>
+    <nav>
+      <button class="nav-btn active" data-page="home">🏠 Главная</button>
+      <button class="nav-btn" data-page="mods">🧩 Моды</button>
+      <button class="nav-btn" data-page="skins">👤 Скины</button>
+      <button class="nav-btn" data-page="servers">🌐 Серверы</button>
+      <button class="nav-btn" data-page="console">🖥 Консоль</button>
+      <button class="nav-btn" data-page="settings">⚙ Настройки</button>
+    </nav>
+    <div class="user-chip">
+      <div class="avatar" id="avatar">P</div>
+      <div class="user-info">
+        <b id="userNick">Player</b>
+        <small id="userMode">оффлайн</small>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ГЛАВНАЯ -->
+    <section class="page active" id="page-home">
+      <div class="hero">
+        <h1>MC Flight 9.0</h1>
+        <p>Лаунчер с модами и скинами — выбери ник и в полёт 🛫</p>
+      </div>
+      <div class="card play-card">
+        <div class="row">
+          <div class="field grow">
+            <label>Ник</label>
+            <input id="nick" type="text" placeholder="Player" spellcheck="false">
+          </div>
+          <div class="field grow">
+            <label>Версия</label>
+            <select id="version"></select>
+          </div>
+          <div class="field grow">
+            <label>Вход</label>
+            <select id="loginMode">
+              <option value="offline">Оффлайн (без аккаунта)</option>
+              <option value="microsoft">Аккаунт Microsoft</option>
+            </select>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip" id="fabricChip" style="display:none">🧩 Fabric активен</span>
+          <span class="chip" id="skinChip" style="display:none">👤 Свой скин надет</span>
+        </div>
+        <button class="play-btn" id="playBtn">▶ &nbsp;ИГРАТЬ</button>
+        <div id="progressWrap" style="display:none; margin-top:14px;">
+          <div class="pbar"><div id="progressBar"></div></div>
+          <div class="ptext" id="progressText"></div>
+        </div>
+        <small style="color:var(--muted); display:block; margin-top:12px;">
+          Оперативка, FPS, моды и скины — во вкладках слева.
+        </small>
+      </div>
+    </section>
+
+    <!-- МОДЫ -->
+    <section class="page" id="page-mods">
+      <div class="hero"><h2>🧩 Каталог модов</h2>
+      <p>Тысячи модов с Modrinth. Установка — в один клик.</p></div>
+      <div class="card">
+        <div class="row">
+          <div class="field grow">
+            <label>Поиск</label>
+            <input id="modSearch" type="text" placeholder="Например: sodium, minimap, shaders…">
+          </div>
+          <button class="btn" id="btnSearchMods">Найти</button>
+        </div>
+        <div class="row">
+          <button class="btn accent" id="btnFabric">Установить Fabric</button>
+          <button class="btn" id="btnFabricApi">Поставить Fabric API</button>
+          <button class="btn" id="btnRefreshMods">🔄 Обновить</button>
+        </div>
+        <small style="color:var(--muted); display:block;">
+          Моды работают с Fabric. Сначала установи Fabric — потом качай моды.
+        </small>
+      </div>
+      <div id="modsGrid" class="mod-grid"></div>
+    </section>
+
+    <!-- СКИНЫ -->
+    <section class="page" id="page-skins">
+      <div class="hero"><h2>👤 Скины</h2>
+      <p>Выбери из каталога, возьми скин по нику игрока или загрузи свой PNG.</p></div>
+      <div class="card">
+        <div class="row">
+          <div class="field grow">
+            <label>Скин по нику игрока</label>
+            <input id="skinNick" type="text" placeholder="Например: Notch">
+          </div>
+          <button class="btn accent" id="btnSkinNick">Взять скин</button>
+        </div>
+        <div class="row">
+          <button class="btn" id="btnSkinCustom">📁 Свой PNG-файл</button>
+          <button class="btn danger" id="btnSkinReset">Сбросить скин</button>
+        </div>
+        <small class="status-line" id="skinStatus"></small>
+      </div>
+      <div id="skinsWrap"></div>
+    </section>
+
+    <!-- СЕРВЕРЫ -->
+    <section class="page" id="page-servers">
+      <div class="hero"><h2>🌐 Серверы</h2></div>
+      <div class="card">
+        <div class="row">
+          <div class="field grow"><label>Название</label><input id="srvName" type="text"></div>
+          <div class="field grow"><label>Адрес (IP)</label><input id="srvAddr" type="text"></div>
+          <button class="btn accent" id="srvAdd">＋ Добавить</button>
+        </div>
+        <small style="color:var(--muted); display:block;">
+          Вставить адрес в игре: «Сетевая игра → Прямое подключение».
+        </small>
+      </div>
+      <div id="srvList"></div>
+    </section>
+
+    <!-- КОНСОЛЬ -->
+    <section class="page" id="page-console">
+      <div class="hero"><h2>🖥 Консоль игры</h2></div>
+      <div class="card">
+        <pre id="console"></pre>
+      </div>
+    </section>
+
+    <!-- НАСТРОЙКИ -->
+    <section class="page" id="page-settings">
+      <div class="hero"><h2>⚙ Настройки</h2></div>
+      <div class="card">
+        <h3>⚡ Производительность</h3>
+        <div class="slider-row">
+          <label>Оперативка для игры: <b id="ramLabel">4 ГБ</b></label>
+          <input type="range" id="ram" min="2" max="16" step="1">
+          <small>4 ГБ — ванила и моды, 6–8 ГБ — тяжёлые сборки.</small>
+        </div>
+        <div class="slider-row">
+          <label>Лимит FPS: <b id="fpsLabel">120</b></label>
+          <input type="range" id="fps" min="30" max="259" step="1">
+          <label class="check"><input type="checkbox" id="unlimitedFps"> Без лимита FPS</label>
+          <small>У монитора 144 Гц ставь 144.</small>
+        </div>
+        <div class="row">
+          <div class="field"><label>Ширина окна</label><input id="width" type="number" value="1280"></div>
+          <div class="field"><label>Высота окна</label><input id="height" type="number" value="720"></div>
+          <label class="check"><input type="checkbox" id="fullscreen"> Полный экран</label>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label>Путь к Java (необязательно)</label>
+          <input id="javaPath" type="text" placeholder="C:\Program Files\Eclipse Adoptium\jre-21\bin\javaw.exe">
+          <small>Новые версии Minecraft (1.21+) требуют Java 21.</small>
+        </div>
+        <div class="field" style="margin-top:10px;">
+          <label class="check"><input type="checkbox" id="useFabric"> Запускать с Fabric (для модов)</label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>🎨 Внешний вид</h3>
+        <label style="font-size:12.5px; color:var(--muted);">Акцентный цвет</label>
+        <div class="swatches" id="swatches"></div>
+        <div class="field" style="margin-top:12px; max-width:280px;">
+          <label>Фон</label>
+          <select id="theme">
+            <option value="midnight">Полночь (тёмно-синий)</option>
+            <option value="nebula">Туманность (фиолетовый)</option>
+            <option value="ember">Уголь (тёмно-красный)</option>
+            <option value="forest">Лес (зелёный)</option>
+          </select>
+        </div>
+      </div>
+      <button class="play-btn" id="saveBtn" style="letter-spacing:1px;">💾 Сохранить настройки</button>
+      <small class="status-line" id="savedHint" style="margin-top:8px; display:block;"></small>
+    </section>
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

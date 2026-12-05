@@ -1,0 +1,33 @@
+{
+  "name": "mc-flight-launcher",
+  "version": "9.0.0",
+  "description": "MC Flight Launcher - custom Minecraft launcher with mods and skins",
+  "main": "main.js",
+  "author": "daniil43696",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "minecraft-launcher-core": "^3.18.1",
+    "adm-zip": "^0.5.14"
+  },
+  "build": {
+    "appId": "com.daniil.mcflight",
+    "productName": "MC Flight Launcher",
+    "directories": { "output": "dist" },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    }
+  }
+}
